@@ -15,7 +15,7 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "DENY"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://api.github.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'none'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; font-src 'self'; img-src https://*.google-analytics.com https://www.googletagmanager.com 'self' data:; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://api.github.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'none'"
 [[headers]]
   for = "/assets/*"
   [headers.values]
@@ -24,3 +24,6 @@
   for = "/assets/fonts/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+[context.production.environment]
+  GA_MEASUREMENT_ID = "G-Y704YVS7ZS"

@@ -3,6 +3,13 @@ const output = new URL("../landing-dist/", import.meta.url);
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
 await cp(new URL("../landing/", import.meta.url), output, { recursive: true });
+const id = process.env.GA_MEASUREMENT_ID?.trim();
+if (process.env.CONTEXT === "production" && /^G-[A-Z0-9]{10}$/.test(id || "")) {
+  const file = new URL("index.html", output);
+  const html = await readFile(file, "utf8");
+  await writeFile(file, html.replace("</head>",
+    `<script defer src="/analytics.js" data-id="${id}"></script></head>`));
+}
 const configured =
   process.env.SITE_URL || process.env.DEPLOY_PRIME_URL || process.env.URL;
 if (configured) {
