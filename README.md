@@ -100,3 +100,13 @@ See [deployment](docs/deployment.md), [architecture review](docs/architecture-re
 - **Downloads unavailable:** open official GitHub Releases; API rate limiting does not disable that fallback.
 
 [Abhishek Verma](https://axvrma.com). [Source](https://github.com/axvrma/auditbench) · [Releases](https://github.com/axvrma/auditbench/releases/latest).
+
+## License
+
+Licensed under the [Apache License 2.0](LICENSE). Copyright 2026 [Abhishek Verma](https://axvrma.com).
+
+You are welcome to use, change and share this code. If you redistribute it or something built from it, keep the license and the attribution in [NOTICE](NOTICE), and state what you changed. Suggested credit:
+
+> Based on [Auditbench](https://github.com/axvrma/auditbench) by [Abhishek Verma](https://axvrma.com)
+
+Bundled fonts keep their own licenses, included next to the font files.
