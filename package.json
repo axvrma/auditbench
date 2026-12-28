@@ -8,7 +8,7 @@
     "name": "Abhishek Verma",
     "url": "https://axvrma.com"
   },
-  "license": "MIT",
+  "license": "Apache-2.0",
   "main": "desktop/main.mjs",
   "engines": {
     "node": ">=24"
