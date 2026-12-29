@@ -7,6 +7,31 @@ import { screenshotsDirectory } from "./paths.js";
 
 let browserLaunch: Promise<chromeLauncher.LaunchedChrome> | undefined;
 
+/**
+ * Lighthouse 13 insight audits report savings per metric and wasted bytes in
+ * debug data instead of the overall savings used by older audits.
+ */
+export function auditSavings(audit: {
+  details?: unknown;
+  metricSavings?: Record<string, number | undefined>;
+}): Pick<Suggestion, "savingsMs" | "savingsBytes"> {
+  const details = audit.details as
+    | {
+        overallSavingsMs?: number;
+        overallSavingsBytes?: number;
+        debugData?: { wastedBytes?: unknown };
+      }
+    | undefined;
+  const { FCP = 0, LCP = 0, TBT = 0, INP = 0 } = audit.metricSavings ?? {};
+  const wastedBytes = details?.debugData?.wastedBytes;
+  return {
+    savingsMs: details?.overallSavingsMs ?? Math.max(FCP, LCP, TBT, INP),
+    savingsBytes:
+      details?.overallSavingsBytes ??
+      (typeof wastedBytes === "number" ? wastedBytes : 0),
+  };
+}
+
 export async function stopAuditBrowser(): Promise<void> {
   const launch = browserLaunch;
   browserLaunch = undefined;
@@ -268,21 +293,13 @@ export async function runLighthouseAudit(
         if (!audit) continue;
 
         if (audit.score !== null && audit.score < 1) {
-          const numericDetails = audit.details as
-            | {
-                overallSavingsMs?: number;
-                overallSavingsBytes?: number;
-              }
-            | undefined;
-
           suggestions.push({
             category,
             auditRef: auditRef.id,
             title: audit.title,
             description: audit.description || "",
             score: audit.score,
-            savingsMs: numericDetails?.overallSavingsMs || 0,
-            savingsBytes: numericDetails?.overallSavingsBytes || 0,
+            ...auditSavings(audit),
           });
         }
       }

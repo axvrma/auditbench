@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.1.0
+
+- Upgrades the audit engine to Lighthouse 13. Some audits are renamed, merged or removed, so scores and suggestions can differ from runs made with earlier versions.
+- Ranks suggestions correctly for Lighthouse 13 insights, including their estimated time and size savings.
+- Updates Puppeteer, Vite and other packages to clear known security advisories.
+- Licenses Auditbench under Apache 2.0, with attribution in `NOTICE`. Versions already released under MIT stay under MIT.
+
+Existing data, settings and saved logins are kept. Installers are still not notarized on macOS or signed on Windows.
+
 ## 2.0.0 — Auditbench
 
 - Introduces the Auditbench name, refreshed desktop workspace and public website, with attribution to [Abhishek Verma](https://axvrma.com).
