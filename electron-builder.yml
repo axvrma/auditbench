@@ -9,6 +9,8 @@ files:
   - desktop/icon.png
   - server/dist/**/*.js
   - dashboard/dist/**/*
+  - LICENSE
+  - NOTICE
 asarUnpack:
   - "**/*.node"
 mac:
